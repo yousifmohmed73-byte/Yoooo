@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0c12">
+<title>ALOSTORA SOLVER</title>
+<style>
+:root{--bg:#0b0c12;--panel:#171a27;--gold:#e4bd70;--purple:#a38cff;--cyan:#65d8d0;--pink:#e58bb7;--white:#f7f5f1;--muted:#a7a9b8;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:radial-gradient(ellipse at 10% 5%,rgba(163,140,255,.13),transparent 35%),radial-gradient(ellipse at 90% 35%,rgba(101,216,208,.09),transparent 35%),var(--bg);color:var(--white);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:100;background:rgba(11,12,18,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.topbar{max-width:1150px;margin:auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-symbol{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;color:#17120a;background:linear-gradient(135deg,#f9e4a9,#b98a3e);font-size:22px;box-shadow:0 5px 25px #e4bd7030}
+.brand h1{font-size:17px;margin:0;letter-spacing:1px;color:var(--gold)}
+.brand small{color:var(--muted);font-size:10px}
+.menu{max-width:1150px;margin:auto;padding:0 15px 13px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu button{flex-shrink:0;background:#191c29;color:#c9cad5;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:12px;transition:.25s}
+.menu button:hover,.menu button.active{color:#15120b;background:linear-gradient(120deg,#f5d995,#c69a50);border-color:transparent;transform:translateY(-2px)}
+main{max-width:1150px;margin:auto;padding:25px 17px 60px}
+.page{display:none;animation:appear .35s ease}.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff18;border-radius:28px;padding:35px 25px;background:radial-gradient(circle at 85% 20%,#a38cff40,transparent 35%),radial-gradient(circle at 5% 100%,#65d8d025,transparent 40%),linear-gradient(135deg,#202237,#151725 65%,#272033);box-shadow:0 20px 70px #0005}
+.hero:after{content:"♛";position:absolute;left:22px;bottom:-45px;font-size:180px;color:#e4bd700d;pointer-events:none}
+.eyebrow{display:inline-block;padding:8px 13px;border-radius:30px;color:var(--gold);background:#e4bd7016;border:1px solid #e4bd7035;font-size:12px}
+.hero h2{font-size:clamp(29px,6vw,48px);line-height:1.35;max-width:700px;margin:22px 0 12px}
+.gradient-text{background:linear-gradient(90deg,#f4d994,#a38cff,#65d8d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c0c1ce;line-height:2;max-width:620px;font-size:14px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:25px}
+.primary-btn,.secondary-btn{border:0;border-radius:13px;padding:13px 19px;font-weight:bold;transition:.25s}
+.primary-btn{background:linear-gradient(120deg,#f5d995,#c18d43);color:#17120b;box-shadow:0 7px 24px #e4bd7020}
+.secondary-btn{background:#ffffff0c;color:var(--white);border:1px solid #ffffff25}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-3px)}
+.section-heading{margin:35px 0 18px}.section-heading h2{margin:0 0 8px;font-size:23px}.section-heading p{color:var(--muted);font-size:13px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1d2030,#141622);border:1px solid var(--line);border-radius:20px;padding:21px;transition:.3s;min-height:160px}
+.card:hover{transform:translateY(-5px);border-color:#e4bd7055;box-shadow:0 15px 35px #0004}
+.card:before{content:"";position:absolute;width:100px;height:100px;left:-35px;top:-40px;border-radius:50%;background:var(--glow,#a38cff);filter:blur(60px);opacity:.3}
+.card-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;margin-bottom:16px;background:#a38cff1b;border:1px solid #a38cff38}
+.card h3{margin:0 0 9px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.card.gold{--glow:#e4bd70}.card.cyan{--glow:#65d8d0}.card.pink{--glow:#e58bb7}.card.purple{--glow:#a38cff}
+.content-box{background:linear-gradient(145deg,#1b1e2d,#141621);border:1px solid var(--line);border-radius:23px;padding:24px;box-shadow:0 15px 45px #0003}
+.content-box h2{margin:13px 0;font-size:25px}.content-box p{color:var(--muted);line-height:1.9;font-size:13px}
+.badge{display:inline-block;border-radius:30px;padding:7px 12px;color:var(--gold);background:#e4bd7018;border:1px solid #e4bd7035;font-size:11px}
+label{display:block;margin:18px 0 8px;color:#e4d8bd;font-size:13px}
+input,textarea,select{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff1a;background:#0f111b;color:white;outline:none;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e4bd7014}
+textarea{resize:vertical;line-height:1.8}select option{background:#171a27;color:white}
+.content-box .primary-btn,.content-box .secondary-btn{margin-top:18px;width:100%}
+.notice{margin-top:17px;padding:14px;background:#a38cff12;border:1px solid #a38cff35;border-radius:13px;color:#d1c6ff;font-size:12px;line-height:1.9}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{padding:17px 10px;border-radius:15px;text-align:center;background:#ffffff08;border:1px solid var(--line)}
+.stat strong{display:block;color:var(--gold);font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.price{color:var(--gold);font-size:27px;font-weight:bold;margin:15px 0}.price small{font-size:12px;color:var(--muted)}
+.feature-list{padding:0 18px 0 0;color:#c6c7d2;font-size:13px;line-height:2.2}
+.admin-entry{margin-top:35px;padding:25px 18px;text-align:center;border:1px solid #e4bd7060;border-radius:22px;background:radial-gradient(circle at 50% 0%,#e4bd7020,transparent 65%),linear-gradient(145deg,#1c1a20,#12131d);box-shadow:0 12px 40px #0004}
+.admin-entry .crown{font-size:30px;color:var(--gold)}.admin-entry h3{color:var(--gold);font-size:20px;margin:10px 0}
+.admin-entry p{color:var(--muted);font-size:12px;line-height:1.8}
+.admin-button{display:inline-block;margin-top:10px;padding:13px 25px;border:1px solid #f4d995;border-radius:13px;background:linear-gradient(120deg,#f5d995,#bd8840);color:#17120b;font-weight:bold;box-shadow:0 7px 25px #e4bd7030}
+.admin-button:hover{transform:translateY(-3px)}
+footer{text-align:center;padding:35px 15px;color:#999bab;border-top:1px solid var(--line);background:#090a10;font-size:12px;line-height:2}
+footer strong{color:var(--gold);font-size:17px}
+#toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#24283a;color:white;padding:14px 20px;border:1px solid var(--gold);border-radius:14px;z-index:9999;text-align:center;width:90%;max-width:360px;box-shadow:0 10px 35px #0009}
+@media(max-width:600px){.topbar{padding:12px 15px}.brand h1{font-size:15px}main{padding:18px 13px 45px}.hero{padding:28px 19px;border-radius:21px}.hero h2{font-size:30px}.content-box{padding:19px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px;min-height:155px}.card h3{font-size:14px}.card p{font-size:11px}.stat-row{gap:7px}.stat{padding:13px 5px}}
+@media(max-width:370px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="topbar">
+<div class="brand"><div class="brand-symbol">♛</div><div><h1>ALOSTORA SOLVER</h1><small>SMART EDUCATION PLATFORM</small></div></div>
+<span style="color:#e4bd70;font-size:12px">✦ الإصدار الأول</span>
+</div>
+<nav class="menu">
+<button class="active" onclick="openPage('home',this)">الرئيسية</button>
+<button onclick="openPage('research',this)">الأبحاث</button>
+<button onclick="openPage('homework',this)">حل الواجبات</button>
+<button onclick="openPage('library',this)">المكتبة</button>
+<button onclick="openPage('pricing',this)">الباقات</button>
+<button onclick="openPage('account',this)">حسابي</button>
+</nav>
+</header>
+<main>
+<section class="page active" id="home">
+<div class="hero">
+<span class="eyebrow">✦ مستقبلك الدراسي يبدأ هنا</span>
+<h2>ارتقِ بتعلمك مع <span class="gradient-text">ALOSTORA SOLVER</span></h2>
+<p>منصة تعليمية ذكية تجمع بين الأبحاث والمساعدة الدراسية والأدوات التعليمية في مكان واحد، بتجربة مختلفة ومميزة.</p>
+<div class="hero-actions">
+<button class="primary-btn" onclick="openPage('research')">ابدأ بحثك الآن ✦</button>
+<button class="secondary-btn" onclick="openPage('homework')">حل واجباتك</button>
+</div>
+<div class="stat-row">
+<div class="stat"><strong>♛</strong><span>تعليم متطور</span></div>
+<div class="stat"><strong>24/7</strong><span>تجربة تعليمية</span></div>
+<div class="stat"><strong>♛</strong><span>مستوى مختلف</span></div>
+</div>
+</div>
+<div class="section-heading"><h2>اكتشف خدمات المنصة</h2><p>كل ما تحتاجه في رحلتك التعليمية من مكان واحد.</p></div>
+<div class="cards">
+<div class="card purple" onclick="openPage('research')" style="cursor:pointer"><div class="card-icon">📚</div><h3>الأبحاث الذكية</h3><p>أنشئ أبحاثاً منظمة حسب موضوعك ومرحلتك الدراسية.</p></div>
+<div class="card cyan" onclick="openPage('homework')" style="cursor:pointer"><div class="card-icon">🧠</div><h3>حل الواجبات</h3><p>مساعدة في فهم الأسئلة والمواد الدراسية.</p></div>
+<div class="card gold" onclick="openPage('library')" style="cursor:pointer"><div class="card-icon">📖</div><h3>مكتبتك الخاصة</h3><p>مكان يجمع أبحاثك وأعمالك المحفوظة.</p></div>
+<div class="card pink" onclick="openPage('pricing')" style="cursor:pointer"><div class="card-icon">👑</div><h3>باقات مميزة</h3><p>اختر عدد الفرص المناسب لاحتياجاتك.</p></div>
+</div>
+<div class="section-heading"><h2>لماذا ألوستورا؟</h2></div>
+<div class="content-box"><ul class="feature-list"><li>واجهة سهلة ومناسبة للهاتف.</li><li>خدمات تعليمية في مكان واحد.</li><li>حساب طالب لمتابعة الرصيد والأبحاث.</li><li>نظام طلبات ومراجعة دفع من الإدارة.</li><li>تجربة مصممة لتتطور باستمرار.</li></ul></div>
+<div class="admin-entry">
+<div class="crown">♛</div><h3>ALOSTORA ADMIN</h3>
+<p>منطقة إدارة المنصة والتحكم في الطلاب والطلبات والأكواد.</p>
+<button class="admin-button" onclick="openPage('adminLogin')">دخول لوحة التحكم</button>
+</div>
+</section>
+<section class="page" id="research">
+<div class="content-box"><span class="badge">✦ البحث الذكي</span><h2>أنشئ بحثك الدراسي</h2><p>اكتب موضوع البحث وحدد المرحلة التعليمية.</p>
+<label>عنوان البحث</label><input id="researchTitle" placeholder="مثال: أهمية العلم في بناء المجتمع">
+<label>المرحلة التعليمية</label><select id="researchLevel"><option>المرحلة الابتدائية</option><option>المرحلة الإعدادية</option><option>المرحلة الثانوية الأزهرية</option><option>المرحلة الثانوية العامة</option><option>أخرى</option></select>
+<label>عدد الصفحات</label><select id="researchPages"><option value="3">3 صفحات</option><option value="5">5 صفحات</option><option value="8">8 صفحات</option><option value="10">10 صفحات</option></select>
+<label>تفاصيل إضافية</label><textarea id="researchDetails" rows="4" placeholder="اكتب أي تعليمات أو نقاط تريد تضمينها..."></textarea>
+<button class="primary-btn" onclick="serviceNotice()">✦ إنشاء البحث</button>
+<div class="notice">سيتم تفعيل إنشاء الأبحاث بعد ربط خدمة الذكاء الاصطناعي وحساب الطالب.</div></div>
+</section>
+<section class="page" id="homework">
+<div class="content-box"><span class="badge">✦ المساعد الدراسي</span><h2>حل الأسئلة والواجبات</h2><p>أدخل السؤال للحصول على شرح وإجابة منظمة.</p>
+<label>المادة الدراسية</label><select id="homeworkSubject"><option>اللغة العربية</option><option>الرياضيات</option><option>اللغة الإنجليزية</option><option>العلوم</option><option>الدراسات الاجتماعية</option><option>القرآن الكريم</option><option>الفقه</option><option>التفسير والحديث</option><option>مواد أخرى</option></select>
+<label>السؤال</label><textarea id="homeworkQuestion" rows="6" placeholder="اكتب السؤال هنا بالتفصيل..."></textarea>
+<button class="primary-btn" onclick="serviceNotice()">✦ حل السؤال</button>
+<div class="notice">خدمة الحل الذكي ستعمل بعد ربط الخادم والذكاء الاصطناعي.</div></div>
+</section>
+<section class="page" id="library">
+<div class="content-box"><span class="badge">✦ مكتبتك الخاصة</span><h2>مكتبة الأبحاث</h2><p>هنا ستظهر الأبحاث التي أنشأتها وحفظتها في حسابك.</p>
+<div class="cards"><div class="card purple"><div class="card-icon">📚</div><h3>أبحاثك المحفوظة</h3><p>ستتمكن من الرجوع إلى أبحاثك في أي وقت.</p></div><div class="card gold"><div class="card-icon">🔖</div><h3>المفضلة</h3><p>احتفظ بالأبحاث المهمة للوصول إليها بسهولة.</p></div></div>
+<div class="notice">سجل دخولك بعد تفعيل الحساب لعرض مكتبتك.</div></div>
+</section>
+<section class="page" id="pricing">
+<div class="content-box"><span class="badge">✦ الباقات والأسعار</span><h2>اختر باقتك المناسبة</h2><p>الأسعار التالية تجريبية وقابلة للتعديل من لوحة الإدارة.</p>
+<div class="cards"><div class="card gold"><div class="card-icon">✦</div><h3>بحث واحد</h3><div class="price">30 <small>جنيه</small></div><p>فرصة واحدة لإنشاء بحث.</p></div><div class="card purple"><div class="card-icon">♛</div><h3>باقة 3 أبحاث</h3><div class="price">75 <small>جنيه</small></div><p>3 فرص لإنشاء الأبحاث.</p></div><div class="card cyan"><div class="card-icon">👑</div><h3>باقة 5 أبحاث</h3><div class="price">110 <small>جنيه</small></div><p>5 فرص لإنشاء الأبحاث.</p></div></div>
+<button class="primary-btn" onclick="serviceNotice()">اشترك الآن</button>
+<div class="notice">لا يوجد دفع فعلي في هذه النسخة حتى ربط نظام الطلبات ومراجعة التحويلات.</div></div>
+</section>
+<section class="page" id="account">
+<div class="content-box"><span class="badge">✦ حساب الطالب</span><h2>مرحباً بك في عالم ألوستورا</h2><p>أنشئ حسابك لمتابعة رصيدك وأبحاثك وطلباتك.</p>
+<label>البريد الإلكتروني</label><input id="email" type="email" placeholder="example@email.com">
+<label>كلمة المرور</label><input id="password" type="password" placeholder="أدخل كلمة المرور">
+<button class="primary-btn" onclick="serviceNotice()">تسجيل الدخول</button><button class="secondary-btn" onclick="serviceNotice()">إنشاء حساب جديد</button>
+<div class="notice">تسجيل الدخول غير مفعل حتى ربط Firebase Authentication.</div></div>
+</section>
+<section class="page" id="adminLogin">
+<div class="content-box"><span class="badge">♛ منطقة الإدارة</span><h2>دخول المدير</h2><p>هذه المنطقة مخصصة لصاحب المنصة فقط.</p>
+<label>البريد الإلكتروني للمدير</label><input id="adminEmail" type="email" placeholder="البريد الإلكتروني">
+<label>كلمة المرور</label><input id="adminPassword" type="password" placeholder="كلمة المرور">
+<button class="primary-btn" onclick="adminLoginNotice()">تسجيل دخول المدير ♛</button><button class="secondary-btn" onclick="openPage('home')">العودة للرئيسية</button>
+<div class="notice">تسجيل الدخول ولوحة الإدارة غير مفعلين بعد. سيتم ربطهما بنظام مصادقة آمن والتحقق من صلاحية المدير على الخادم. لا تدخل بيانات حقيقية في هذه النسخة.</div></div>
+</section>
+</main>
+<footer><strong>♛ ALOSTORA SOLVER ♛</strong><p>منصة تعليمية ذكية تساعدك على التعلم والإنجاز.</p><small>جميع الحقوق محفوظة © ALOSTORA SOLVER</small></footer>
+<div id="toast"></div>
+<script>
+function openPage(pageId,button){
+const pages=document.querySelectorAll('main .page');
+pages.forEach(page=>page.classList.remove('active'));
+const selectedPage=document.getElementById(pageId);
+if(selectedPage){selectedPage.classList.add('active');}
+document.querySelectorAll('.menu button').forEach(btn=>btn.classList.remove('active'));
+if(button){button.classList.add('active');}
+else{
+const matchingButton=document.querySelector('.menu button[onclick*="'+pageId+'"]');
+if(matchingButton){matchingButton.classList.add('active');}
+}
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function showToast(message){
+const toast=document.getElementById('toast');
+toast.textContent=message;toast.style.display='block';
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>{toast.style.display='none';},3500);
+}
+function serviceNotice(){showToast('هذه الخدمة ستُفعّل بعد ربط النظام وقاعدة البيانات.');}
+function adminLoginNotice(){showToast('تسجيل دخول المدير لم يتم تفعيله بعد. سنربطه بنظام الحماية أولاً.');}
+</script>
+</body>
+</html>
