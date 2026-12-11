@@ -1,0 +1,15 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // منع الوصول المباشر من تطبيقات المستخدمين
+    // العمليات الحساسة ستتم من خلال الخادم
+    // باستخدام Firebase Admin SDK.
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
